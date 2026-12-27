@@ -4,6 +4,25 @@
 # Hardware Block Diagram
 ```mermaid
 flowchart TB
+    IN["Encrypted transactions"] --> AGG["Add per account"]
+    AGG --> MUL["NTT multiplier<br/>apply weights"]
+    MUL --> SUB["Subtract<br/>receiver - sender"]
+    SUB --> OUT["Encrypted output"]
+    CHK["Fault checker"] -. monitors forward NTT .-> MUL
+ 
+    classDef io fill:#dbeafe,stroke:#1d4ed8,color:#111827
+    classDef logic fill:#ede9fe,stroke:#6d28d9,color:#111827
+    classDef ntt fill:#ccfbf1,stroke:#0f766e,color:#111827
+    classDef sec fill:#ffe4d6,stroke:#c2410c,color:#111827
+ 
+    class IN,OUT io
+    class AGG,SUB logic
+    class MUL ntt
+    class CHK sec
+```
+
+```mermaid
+flowchart TB
     CT[("Ciphertext RAM<br/>ct_mem")] --> AGG["Modular adder<br/>aggregate incoming edges"]
     EDGE[("Edge table<br/>src_mem, dst_mem")] --> AGG
     AGG --> COEF
