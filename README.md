@@ -1,1 +1,2 @@
-### This projects implements Privacy-Preserving GNN Inference on Financial Transaction Graphs via Homomorphic Encryption in Hardware.
+# Fault-Aware NTT Accelerator for Encrypted Graph Aggregation
+<p>A SystemVerilog design that performs one graph aggregation step on encrypted transaction data, inspired by research on **Privacy-Preserving GNN Inference on Financial Transaction Graphs via Homomorphic Encryption (Bilgi et al., 2026; DOI: [10.48550/arXiv.2610.18054](https://doi.org/10.48550/arXiv.2610.18054))**. Design uses a configurable NTT core (1, 2 or 4 butterflies) for polynomial multiplication and a random linear check to detect faults in the forward NTT.</p>
